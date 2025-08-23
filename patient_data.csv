@@ -1,0 +1,11 @@
+T3,T4,TSH,Pregnant,Trimester,Result,Diet,date,time,username,full_name,Status,Risk_Level,Symptoms,Notes
+0.0,0.0,0.0,False,,Hyperthyroidism (Low TSH),"Eat more cruciferous vegetables (cabbage, broccoli), avoid too much iodine, and limit caffeine.",,,,,,,,
+0.0,0.0,0.0,False,,Hyperthyroidism (Low TSH),"Eat more cruciferous vegetables (cabbage, broccoli), avoid too much iodine, and limit caffeine.",,,,,,,,
+1.0,0.001,1.0,False,,,"Maintain a balanced diet, exercise regularly, and get routine check-ups.",2025-08-23,20:05:16,raviraj,Raviraj H,Normal,Low,"Hair loss, Weight loss, Irregular heartbeat, Heat intolerance, Cold intolerance, Weight gain, Mood changes, Muscle weakness, Sleep problems, Fatigue",
+1.0,0.7,1.0,False,,,"Maintain a balanced diet, exercise regularly, and get routine check-ups.",2025-08-23,20:05:50,raviraj,Raviraj H,Normal,Low,"Hair loss, Weight loss, Irregular heartbeat, Heat intolerance, Cold intolerance, Weight gain, Mood changes, Muscle weakness, Sleep problems, Fatigue",
+1.0,0.7,1.0,False,,,"Maintain a balanced diet, exercise regularly, and get routine check-ups.",2025-08-23,20:05:51,raviraj,Raviraj H,Normal,Low,"Hair loss, Weight loss, Irregular heartbeat, Heat intolerance, Cold intolerance, Weight gain, Mood changes, Muscle weakness, Sleep problems, Fatigue",
+6.7,7.0,7.0,False,,,"Eat iodine-rich foods (iodized salt, fish, eggs), selenium (nuts), and avoid soy in excess.",2025-08-23,20:06:18,raviraj,Raviraj H,Hypothyroidism (High TSH),Medium,"Hair loss, Weight loss, Irregular heartbeat, Heat intolerance, Cold intolerance, Weight gain, Mood changes, Muscle weakness, Sleep problems, Fatigue",
+3.0,3.0,3.0,False,,,"Maintain a balanced diet, exercise regularly, and get routine check-ups.",2025-08-23,20:12:21,raviraj,Raviraj H,Normal,Low,,
+3.0,7.0,7.0,False,,,"Eat iodine-rich foods (iodized salt, fish, eggs), selenium (nuts), and avoid soy in excess.",2025-08-23,20:27:44,raviraj,Raviraj H,Hypothyroidism (High TSH),Medium,,
+5.0,4.0,7.0,False,,,"Eat iodine-rich foods (iodized salt, fish, eggs), selenium (nuts), and avoid soy in excess.",2025-08-23,21:18:18,raviraj,Raviraj H,Hypothyroidism (High TSH),Medium,,
+5.0,3.0,3.0,False,,,"Maintain a balanced diet, exercise regularly, and get routine check-ups.",2025-08-23,21:35:57,pruthvi,pruthvi,Normal,Low,None,None
