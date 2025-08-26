@@ -1,4 +1,7 @@
-username,password,email,full_name,registration_date
-raviraj,18c43de4137739ba1abe4fbb837663c3ad71b4045fe09c51b209d2d47fb5fdea,hugarraviraj@gmail.com,Raviraj H,2025-08-23 20:02:56
-admin,240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9,admin@thyroidhealth.com,System Administrator,2025-08-23 20:14:46
-pruthvi,a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3,bhagyaraj1411@gmail.com,pruthvi,2025-08-23 21:35:26
+username,password,email,full_name,registration_date,role,phone,address
+raviraj,18c43de4137739ba1abe4fbb837663c3ad71b4045fe09c51b209d2d47fb5fdea,hugarraviraj@gmail.com,Raviraj H,2025-08-23 20:02:56,,,
+admin,240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9,admin@thyroidhealth.com,System Administrator,2025-08-23 20:14:46,admin,,
+pruthvi,a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3,bhagyaraj1411@gmail.com,pruthvi,2025-08-23 21:35:26,,,
+swaroop,8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92,chinnuchinmay04@gmail.com,swaroop,2025-08-26 10:54:08,,,
+me,8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92,chinnuchiay2704@gmail.com,me,2025-08-26 14:31:15,,,
+dr ravii,8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92,bhagyaraj1411@gmail.com,dr ravi,2025-08-26 15:21:06,doctor,12324364687.0,gsdfxdthACOIXAjbxkSMCsa
