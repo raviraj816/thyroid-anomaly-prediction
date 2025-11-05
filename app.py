@@ -166,7 +166,7 @@ def get_chatbase_widget():
 # ==============================
 def check_thyroid(t3, t4, tsh, pregnant=False, trimester=None):
     status = "Normal"
-    diet = """🥗 **Balanced Diet Plan:**
+    diet = """ **Balanced Diet Plan:**
     • Include iodine-rich foods: Sea vegetables, fish, dairy products
     • Consume selenium sources: Brazil nuts, sunflower seeds, tuna
     • Add zinc-rich foods: Pumpkin seeds, chickpeas, cashews
@@ -194,7 +194,7 @@ def check_thyroid(t3, t4, tsh, pregnant=False, trimester=None):
         color = "red"
     elif tsh > 4.0:
         status = "Hypothyroidism (High TSH)"
-        diet = """🔋 **Hypothyroidism Diet Plan:**
+        diet = """ **Hypothyroidism Diet Plan:**
         • **Include:** Iodine-rich foods (fish, dairy, eggs, iodized salt)
         • **Add:** Selenium sources (Brazil nuts, tuna, sardines)
         • **Consume:** Tyrosine-rich foods (almonds, avocados, bananas)
@@ -209,7 +209,7 @@ def check_thyroid(t3, t4, tsh, pregnant=False, trimester=None):
         color = "orange"
     else:
         status = "Normal"
-        diet = """✅ **Healthy Thyroid Maintenance:**
+        diet = """ **Healthy Thyroid Maintenance:**
         • **Balanced Diet:** Include all food groups in moderation
         • **Iodine:** Moderate intake through iodized salt, seafood
         • **Antioxidants:** Colorful fruits and vegetables daily
@@ -225,7 +225,7 @@ def check_thyroid(t3, t4, tsh, pregnant=False, trimester=None):
 
     if pregnant:
         status += " (Pregnancy Consideration)"
-        diet += "\n\n🤰 **Pregnancy Additions:**\n• Consult endocrinologist for thyroid monitoring\n• Take prenatal vitamins with folic acid\n• Ensure adequate iodine (220 mcg/day)\n• Monitor iron and calcium levels\n• Avoid raw fish and high-mercury seafood"
+        diet += "\n\n **Pregnancy Additions:**\n• Consult endocrinologist for thyroid monitoring\n• Take prenatal vitamins with folic acid\n• Ensure adequate iodine (220 mcg/day)\n• Monitor iron and calcium levels\n• Avoid raw fish and high-mercury seafood"
         risk_level = "High" if risk_level != "Low" else "Medium"
 
     return status, diet, risk_level, color
@@ -269,7 +269,7 @@ def main():
         """, unsafe_allow_html=True)
         
         if not st.session_state.logged_in:
-            st.markdown("### 🔐 Authentication")
+            st.markdown("###  Authentication")
             auth_choice = st.radio("Choose Action", ["Login", "Register"])
             
             if auth_choice == "Login":
@@ -312,7 +312,7 @@ def main():
                         st.error("Please fill all fields")
         
         else:
-            st.markdown(f"### 👋 Welcome, {st.session_state.current_user['full_name']}")
+            st.markdown(f"###  Welcome, {st.session_state.current_user['full_name']}")
             st.markdown(f"**Username:** {st.session_state.current_user['username']}")
             st.markdown(f"**Email:** {st.session_state.current_user['email']}")
             raw_role = st.session_state.current_user.get('role', 'user')
@@ -327,7 +327,7 @@ def main():
             st.markdown("---")
             # Quick stats only visible to admin users
             if st.session_state.current_user['username'] == 'admin':
-                st.markdown("### 📊 Quick Stats")
+                st.markdown("###  Quick Stats")
                 total_patients = len(st.session_state.patient_data)
                 st.metric("Total Patients", total_patients)
                 
@@ -339,7 +339,7 @@ def main():
     if not st.session_state.logged_in:
         st.markdown("""
         <div class="main-header">
-            <h1>🩺 Thyroid Health Pro</h1>
+            <h1> Thyroid Health Pro</h1>
             <p>Advanced Thyroid Health Assessment & Management System</p>
         </div>
         """, unsafe_allow_html=True)
@@ -349,7 +349,7 @@ def main():
         with col1:
             st.markdown("""
             <div class="metric-card">
-                <h3>🔬 Accurate Testing</h3>
+                <h3> Accurate Testing</h3>
                 <p>Professional-grade thyroid function assessment based on T3, T4, and TSH values</p>
             </div>
             """, unsafe_allow_html=True)
@@ -357,7 +357,7 @@ def main():
         with col2:
             st.markdown("""
             <div class="metric-card">
-                <h3>💊 Smart Recommendations</h3>
+                <h3> Smart Recommendations</h3>
                 <p>Personalized diet and lifestyle recommendations based on your test results</p>
             </div>
             """, unsafe_allow_html=True)
@@ -365,20 +365,20 @@ def main():
         with col3:
             st.markdown("""
             <div class="metric-card">
-                <h3>📱 Easy Access</h3>
+                <h3> Easy Access</h3>
                 <p>Secure, user-friendly interface for healthcare professionals and patients</p>
             </div>
             """, unsafe_allow_html=True)
         
         st.markdown("---")
-        st.markdown("### 🚀 Get Started")
+        st.markdown("###  Get Started")
         st.info("Please login or register using the sidebar to access the thyroid health assessment tools.")
         
     else:
         # Main App Interface
         st.markdown("""
         <div class="main-header">
-            <h1>🩺 Thyroid Health Assessment</h1>
+            <h1> Thyroid Health Assessment</h1>
             <p>Welcome back, {}</p>
         </div>
         """.format(st.session_state.current_user['full_name']), unsafe_allow_html=True)
@@ -387,11 +387,11 @@ def main():
         raw_role_nav = st.session_state.current_user.get('role', 'user')
         current_role = str(raw_role_nav).lower() if raw_role_nav is not None else 'user'
         if current_role == 'admin':
-            tab1, tab2, tab3 = st.tabs(["📊 Patient History", "🔐 Admin Dashboard", "🤖 AI Assistant"])
+            tab1, tab2, tab3 = st.tabs([" Patient History", " Admin Dashboard", " AI Assistant"])
         elif current_role == 'doctor':
-            tab1, tab2, tab3 = st.tabs(["🏥 Patient Assessment", "👨‍⚕️ Doctor Dashboard", "🤖 AI Assistant"])
+            tab1, tab2, tab3 = st.tabs([" Patient Assessment", " Doctor Dashboard", " AI Assistant"])
         else:
-            tab1, tab2, tab3 = st.tabs(["🏥 Patient Assessment", "👨‍⚕️ Doctors", "🤖 AI Assistant"])
+            tab1, tab2, tab3 = st.tabs([" Patient Assessment", " Doctors", " AI Assistant"])
         
         if current_role != 'admin':
             with tab1:
@@ -431,7 +431,7 @@ def main():
                     if pregnant:
                         trimester = st.selectbox("Trimester", ["First", "Second", "Third"])
                     
-                    st.markdown("### 📋 Additional Information")
+                    st.markdown("###  Additional Information")
                     symptoms = st.multiselect("Common Symptoms", [
                         "Fatigue", "Weight gain", "Weight loss", "Hair loss",
                         "Cold intolerance", "Heat intolerance", "Irregular heartbeat",
@@ -441,10 +441,10 @@ def main():
                     notes = st.text_area("Additional Notes", placeholder="Any other symptoms or concerns...")
             
                 with col3:
-                    st.markdown("### 🤖 AI Health Assistant")
+                    st.markdown("###  AI Health Assistant")
                     st.markdown("""
                     <div style="background: #f8f9fa; padding: 1rem; border-radius: 10px; margin: 1rem 0;">
-                        <p><strong>💬 Have questions about thyroid tests?</strong></p>
+                        <p><strong> Have questions about thyroid tests?</strong></p>
                         <p>Ask our AI assistant about normal ranges, symptoms, or what to expect!</p>
                     </div>
                     """, unsafe_allow_html=True)
@@ -466,7 +466,7 @@ def main():
                     </iframe>
                     """, unsafe_allow_html=True)
             
-                if st.button("🔍 Analyze Results", type="primary"):
+                if st.button(" Analyze Results", type="primary"):
                     if t3 > 0 and t4 > 0 and tsh > 0:
                         status, diet, risk_level, color = check_thyroid(t3, t4, tsh, pregnant, trimester)
                         model, meta = load_ml_model()
@@ -541,27 +541,27 @@ def main():
                         col1, col2 = st.columns(2)
                         
                         with col1:
-                            st.markdown("### 📊 Test Values Summary")
+                            st.markdown("###  Test Values Summary")
                             st.metric("T3", f"{t3} ng/dL")
                             st.metric("T4", f"{t4} µg/dL")
                             st.metric("TSH", f"{tsh} mIU/L")
                             
                             if pregnant:
-                                st.info(f"🤰 Pregnancy Status: {trimester} Trimester")
+                                st.info(f" Pregnancy Status: {trimester} Trimester")
                         
                         with col2:
-                            st.markdown("### 💡 Detailed Recommendations")
+                            st.markdown("###  Detailed Recommendations")
                             st.markdown(diet)
                             
                             if risk_level == "High":
-                                st.warning("⚠️ **High Risk**: Please consult a healthcare provider immediately.")
+                                st.warning(" **High Risk**: Please consult a healthcare provider immediately.")
                             elif risk_level == "Medium":
-                                st.warning("⚠️ **Medium Risk**: Consider consulting a healthcare provider.")
+                                st.warning(" **Medium Risk**: Consider consulting a healthcare provider.")
                             else:
-                                st.success("✅ **Low Risk**: Continue monitoring and maintain healthy lifestyle.")
+                                st.success(" **Low Risk**: Continue monitoring and maintain healthy lifestyle.")
                         
                         # Note about the AI assistant
-                        st.info("💬 **Need help understanding your results?** Use the AI Health Assistant above to ask questions about your thyroid health!")
+                        st.info(" **Need help understanding your results?** Use the AI Health Assistant above to ask questions about your thyroid health!")
                         
                         # Save to patient data
                         patient_record = {
@@ -581,14 +581,14 @@ def main():
                         st.session_state.patient_data.append(patient_record)
                         save_patient_data(st.session_state.patient_data)
                         
-                        st.success("✅ Assessment saved successfully!")
+                        st.success(" Assessment saved successfully!")
                     else:
                         st.error("Please enter all test values to proceed with the assessment.")
         
         # Tab1: Patient History (Admin only), Patient Assessment (Others)
         if current_role == 'admin':
             with tab1:
-                st.markdown("### 📊 Patient History")
+                st.markdown("###  Patient History")
                 
                 if st.session_state.patient_data:
                     # Show all patient data for admin
@@ -597,10 +597,10 @@ def main():
                     
                     # Download option
                     csv = df.to_csv(index=False).encode()
-                    st.download_button("📥 Download All Patient Data", csv, "all_patient_data.csv")
+                    st.download_button(" Download All Patient Data", csv, "all_patient_data.csv")
                     
                     # Summary statistics
-                    st.markdown("### 📈 Summary Statistics")
+                    st.markdown("###  Summary Statistics")
                     col1, col2, col3 = st.columns(3)
                     
                     with col1:
@@ -618,11 +618,11 @@ def main():
                     st.info("No patient data available yet.")
             
             with tab2:
-                st.markdown("### 🔐 Admin Dashboard")
-                st.success("Access Granted ✅")
+                st.markdown("###  Admin Dashboard")
+                st.success("Access Granted ")
                 
                 # User Management with Delete functionality
-                st.markdown("### 👥 User Management")
+                st.markdown("###  User Management")
                 users = load_users()
                 if users:
                     # Create columns for better layout
@@ -646,7 +646,7 @@ def main():
                                 key="delete_user_select"
                             )
                             
-                            if st.button("🗑️ Delete User", type="secondary", key="delete_user_btn"):
+                            if st.button(" Delete User", type="secondary", key="delete_user_btn"):
                                 # Remove user from list
                                 updated_users = [u for u in users if u['username'] != user_to_delete]
                                 save_users(updated_users)
@@ -657,7 +657,7 @@ def main():
                     
                     # Download users data
                     users_csv = user_df.to_csv(index=False).encode()
-                    st.download_button("📥 Download Users Data", users_csv, "users_data.csv")
+                    st.download_button(" Download Users Data", users_csv, "users_data.csv")
                     
                     # Separate doctors and regular users
                     doctors = [u for u in users if str(u.get('role', 'user')).lower() == 'doctor']
@@ -665,7 +665,7 @@ def main():
                     
                     # Doctor Management
                     if doctors:
-                        st.markdown("### 👨‍⚕️ Doctor Management")
+                        st.markdown("###  Doctor Management")
                         col3, col4 = st.columns([3, 1])
                         
                         with col3:
@@ -681,7 +681,7 @@ def main():
                                 key="delete_doctor_select"
                             )
                             
-                            if st.button("🗑️ Delete Doctor", type="secondary", key="delete_doctor_btn"):
+                            if st.button(" Delete Doctor", type="secondary", key="delete_doctor_btn"):
                                 # Remove doctor from list
                                 updated_users = [u for u in users if u['username'] != doctor_to_delete]
                                 save_users(updated_users)
@@ -691,17 +691,17 @@ def main():
                     st.info("No users registered yet.")
                 
                 # Patient Data Overview
-                st.markdown("### 📊 Patient Data Overview")
+                st.markdown("###  Patient Data Overview")
                 if st.session_state.patient_data:
                     patient_df = pd.DataFrame(st.session_state.patient_data)
                     st.dataframe(patient_df, use_container_width=True)
                     
                     # Download patient data
                     patient_csv = patient_df.to_csv(index=False).encode()
-                    st.download_button("📥 Download Patient Data", patient_csv, "patient_data.csv")
+                    st.download_button(" Download Patient Data", patient_csv, "patient_data.csv")
                     
                     # Statistics
-                    st.markdown("### 📈 System Statistics")
+                    st.markdown("###  System Statistics")
                     col1, col2, col3 = st.columns(3)
                     
                     with col1:
@@ -718,7 +718,7 @@ def main():
                     st.info("No patient data available yet.")
         elif current_role == 'doctor':
             with tab2:
-                st.markdown("### 👨‍⚕️ Doctor Dashboard")
+                st.markdown("###  Doctor Dashboard")
                 if st.session_state.patient_data:
                     df = pd.DataFrame(st.session_state.patient_data)
                     colf1, colf2 = st.columns(2)
@@ -736,7 +736,7 @@ def main():
         else:
             # User Doctors tab
             with tab2:
-                st.markdown("### 👨‍⚕️ Available Doctors")
+                st.markdown("###  Available Doctors")
                 users_list = load_users()
                 doctors = [u for u in users_list if str(u.get('role','user')).lower() == 'doctor']
                 if doctors:
@@ -757,8 +757,8 @@ def main():
         
         # AI Assistant Tab (for all users)
         with tab3:
-            st.markdown("### 🤖 AI Thyroid Health Assistant")
-            st.info("💡 The AI Health Assistant is now available below your thyroid assessment results for immediate help!")
+            st.markdown("###  AI Thyroid Health Assistant")
+            st.info(" The AI Health Assistant is now available below your thyroid assessment results for immediate help!")
             
             # Add the chatbot here for all users
             try:
@@ -784,14 +784,14 @@ def render_footer():
     st.markdown("---")
     
     # Data Security Section
-    st.markdown("### 🔒 Your Data is Safe & Secure")
+    st.markdown("###  Your Data is Safe & Secure")
     st.info("We prioritize your privacy and data security above all else")
     
     col1, col2, col3 = st.columns(3)
     
     with col1:
         st.markdown("""
-        **🛡️ Data Protection**
+        ** Data Protection**
         - All data stored locally on your device
         - No personal information sent to external servers
         - HIPAA-compliant security measures
@@ -800,7 +800,7 @@ def render_footer():
     
     with col2:
         st.markdown("""
-        **🍎 Nutrition Guidelines**
+        ** Nutrition Guidelines**
         - Evidence-based dietary recommendations
         - Personalized nutrition plans
         - Regular updates from nutrition experts
@@ -817,34 +817,34 @@ def render_footer():
         """)
     
     # App Features Section
-    st.markdown("### 🌟 Comprehensive Thyroid Health Support")
+    st.markdown("###  Comprehensive Thyroid Health Support")
     
     col4, col5, col6, col7 = st.columns(4)
     
     with col4:
         st.markdown("""
-        **🔬 Advanced Testing**
+        ** Advanced Testing**
         
         T3, T4, TSH analysis with ML predictions
         """)
     
     with col5:
         st.markdown("""
-        **🍽️ Personalized Nutrition**
+        ** Personalized Nutrition**
         
         Tailored diet plans for your condition
         """)
     
     with col6:
         st.markdown("""
-        **📱 Easy Monitoring**
+        ** Easy Monitoring**
         
         Track progress with detailed history
         """)
     
     with col7:
         st.markdown("""
-        **🤖 AI Assistant**
+        ** AI Assistant**
         
         24/7 health guidance and support
         """)
@@ -854,7 +854,7 @@ def render_footer():
     st.markdown(
         "<div style='text-align: center; color: #666;'>"
         "© 2024 Thyroid Health Pro | Empowering Your Health Journey | Version 2.0<br>"
-        "<small>Built with ❤️ for better health outcomes</small>"
+        "<small>Built with  for better health outcomes</small>"
         "</div>", 
         unsafe_allow_html=True
     )
