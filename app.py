@@ -165,8 +165,12 @@ def get_chatbase_widget():
 # Thyroid Assessment Function
 # ==============================
 def check_thyroid(t3, t4, tsh, pregnant=False, trimester=None):
-    status = "Normal"
-    diet = """🥗 **Balanced Diet Plan:**
+    """
+    Improved thyroid assessment combining TSH, Total T3, and Total T4.
+    Returns: status, diet, risk_level, color
+    """
+    # --- Default diet, risk, color ---
+    diet_default = """🥗 **Balanced Diet Plan:**
     • Include iodine-rich foods: Sea vegetables, fish, dairy products
     • Consume selenium sources: Brazil nuts, sunflower seeds, tuna
     • Add zinc-rich foods: Pumpkin seeds, chickpeas, cashews
@@ -175,58 +179,115 @@ def check_thyroid(t3, t4, tsh, pregnant=False, trimester=None):
     • Exercise regularly (30 minutes, 5 days/week)
     • Get adequate sleep (7-9 hours nightly)
     • Practice stress management techniques"""
+    diet = diet_default
     risk_level = "Low"
     color = "green"
-    
-    if tsh < 0.4:
-        status = "Hyperthyroidism (Low TSH)"
-        diet = """⚠️ **Hyperthyroidism Diet Plan:**
-        • **Avoid:** Excessive iodine (seaweed, iodized salt), caffeine, alcohol
-        • **Include:** Cruciferous vegetables (broccoli, cauliflower, kale)
-        • **Consume:** Low-iodine foods, calcium-rich foods (dairy, leafy greens)
-        • **Add:** Anti-inflammatory foods (berries, fatty fish, olive oil)
-        • **Limit:** Processed foods, sugary snacks, spicy foods
-        • **Hydration:** 10-12 glasses of water daily
-        • **Exercise:** Light to moderate activity, avoid intense workouts
-        • **Sleep:** Prioritize 8-9 hours of quality sleep
-        • **Stress:** Practice meditation, yoga, deep breathing"""
-        risk_level = "High"
-        color = "red"
-    elif tsh > 4.0:
-        status = "Hypothyroidism (High TSH)"
-        diet = """🔋 **Hypothyroidism Diet Plan:**
-        • **Include:** Iodine-rich foods (fish, dairy, eggs, iodized salt)
-        • **Add:** Selenium sources (Brazil nuts, tuna, sardines)
-        • **Consume:** Tyrosine-rich foods (almonds, avocados, bananas)
-        • **Include:** Iron-rich foods (spinach, lentils, lean meat)
-        • **Avoid:** Excessive soy products, raw cruciferous vegetables
-        • **Limit:** Processed foods, refined sugars, gluten (if sensitive)
-        • **Hydration:** 8-10 glasses of water daily
-        • **Exercise:** Regular cardio and strength training
-        • **Sleep:** Maintain consistent sleep schedule
-        • **Supplements:** Consider vitamin D, B12 (consult doctor)"""
+
+    # --- Numeric reference values used in the project (TOTAL values) ---
+    # Non-pregnant total ranges (project)
+    T3_LOW, T3_HIGH = 80.0, 200.0        # ng/dL (Total T3)
+    T4_LOW, T4_HIGH = 5.0, 12.0          # µg/dL (Total T4)
+    # Default non-pregnant TSH
+    TSH_LOW_DEFAULT, TSH_HIGH_DEFAULT = 0.4, 4.0  # mIU/L
+
+    # Pregnancy trimester TSH ranges (project)
+    # 1st: 0.1–2.5, 2nd: 0.2–3.0, 3rd: 0.3–3.0
+    if pregnant:
+        if trimester in (1, "1", "First", "First Trimester", "First Trimester".lower()):
+            TSH_LOW, TSH_HIGH = 0.1, 2.5
+        elif trimester in (2, "2", "Second", "Second Trimester", "Second Trimester".lower()):
+            TSH_LOW, TSH_HIGH = 0.2, 3.0
+        elif trimester in (3, "3", "Third", "Third Trimester", "Third Trimester".lower()):
+            TSH_LOW, TSH_HIGH = 0.3, 3.0
+        else:
+            # fallback to conservative pregnancy range if trimester unknown
+            TSH_LOW, TSH_HIGH = 0.1, 3.0
+    else:
+        TSH_LOW, TSH_HIGH = TSH_LOW_DEFAULT, TSH_HIGH_DEFAULT
+
+    # Normalize inputs (ensure floats) - handle None/invalid gracefully
+    def to_float_safe(x):
+        try:
+            return float(x)
+        except Exception:
+            return None
+
+    t3_v = to_float_safe(t3)
+    t4_v = to_float_safe(t4)
+    tsh_v = to_float_safe(tsh)
+
+    # --- Build simple voting rules ---
+    hypo_signals = 0
+    hyper_signals = 0
+
+    # TSH signal (strong)
+    if tsh_v is not None:
+        if tsh_v > TSH_HIGH:
+            hypo_signals += 2   # high TSH strongly suggests hypothyroid
+        elif tsh_v < TSH_LOW:
+            hyper_signals += 2  # low TSH strongly suggests hyperthyroid
+
+    # T4 signal (total)
+    if t4_v is not None:
+        if t4_v < T4_LOW:
+            hypo_signals += 1
+        elif t4_v > T4_HIGH:
+            hyper_signals += 1
+
+    # T3 signal (total)
+    if t3_v is not None:
+        if t3_v < T3_LOW:
+            hypo_signals += 1
+        elif t3_v > T3_HIGH:
+            hyper_signals += 1
+
+    # Decide based on counts; use TSH as tiebreaker if needed
+    if hypo_signals > hyper_signals:
+        status = "Hypothyroidism (High TSH / Low T3-T4)"
         risk_level = "Medium"
         color = "orange"
+        diet = """🔋 **Hypothyroidism Diet Plan:**
+• Include iodine-rich foods (fish, dairy, eggs, iodized salt)
+• Include selenium (Brazil nuts, tuna), tyrosine-rich foods (almonds, bananas)
+• Iron sources (spinach, lentils), avoid excessive raw cruciferous vegetables
+• Regular exercise, adequate sleep, consult doctor for supplements"""
+    elif hyper_signals > hypo_signals:
+        status = "Hyperthyroidism (Low TSH / High T3-T4)"
+        risk_level = "High"
+        color = "red"
+        diet = """⚠️ **Hyperthyroidism Diet Plan:**
+• Avoid excessive iodine (seaweed, iodized salt) and stimulants (caffeine)
+• Include calcium-rich foods and anti-inflammatory foods (berries, oily fish)
+• Light to moderate exercise, prioritize rest and hydration, consult doctor"""
     else:
-        status = "Normal"
-        diet = """✅ **Healthy Thyroid Maintenance:**
-        • **Balanced Diet:** Include all food groups in moderation
-        • **Iodine:** Moderate intake through iodized salt, seafood
-        • **Antioxidants:** Colorful fruits and vegetables daily
-        • **Protein:** Lean sources like fish, poultry, legumes
-        • **Healthy Fats:** Omega-3 from fish, nuts, seeds
-        • **Fiber:** Whole grains, fruits, vegetables for digestion
-        • **Hydration:** 8 glasses of water daily
-        • **Exercise:** Mix of cardio, strength, and flexibility training
-        • **Sleep:** 7-9 hours of quality sleep nightly
-        • **Regular Checkups:** Annual thyroid function tests"""
-        risk_level = "Low"
-        color = "green"
+        # tie or no signals -> Interpret as Normal / borderline -> rely on TSH normal range
+        if tsh_v is None:
+            status = "Normal / Indeterminate"
+            risk_level = "Low"
+            color = "green"
+            diet = diet_default
+        else:
+            if TSH_LOW <= tsh_v <= TSH_HIGH:
+                status = "Normal"
+                risk_level = "Low"
+                color = "green"
+                diet = diet_default
+            else:
+                # If TSH is slightly outside but votes tie, flag as borderline
+                if tsh_v < TSH_LOW:
+                    status = "Borderline Hyperthyroid (TSH low)"
+                    risk_level = "Medium"
+                    color = "orange"
+                else:
+                    status = "Borderline Hypothyroid (TSH high)"
+                    risk_level = "Medium"
+                    color = "orange"
+                diet = """⚠️ **Borderline Advice:** Re-test TSH & free hormones, consult an endocrinologist"""
 
+    # Pregnant note
     if pregnant:
-        status += " (Pregnancy Consideration)"
-        diet += "\n\n🤰 **Pregnancy Additions:**\n• Consult endocrinologist for thyroid monitoring\n• Take prenatal vitamins with folic acid\n• Ensure adequate iodine (220 mcg/day)\n• Monitor iron and calcium levels\n• Avoid raw fish and high-mercury seafood"
-        risk_level = "High" if risk_level != "Low" else "Medium"
+        status += " (Pregnancy considered)"
+        diet += "\n\n🤰 **Pregnancy Notes:** Ensure prenatal vitamins and consult an endocrinologist; monitoring required."
 
     return status, diet, risk_level, color
 
